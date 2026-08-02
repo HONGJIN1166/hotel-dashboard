@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周边竞品酒店房价管理看板</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--primary:#1a73e8;--green:#0d9f6e;--red:#e02424;--orange:#f59e0b;--gray:#6b7280;--border:#e5e7eb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:#1f2937;line-height:1.5}
+.hdr{background:linear-gradient(135deg,#1e3a5f,#1a73e8);color:#fff;padding:18px 24px}
+.hdr h1{font-size:20px;font-weight:700}.hdr .sub{font-size:12px;opacity:.8;margin-top:4px}
+.sbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px;-webkit-align-items:flex-end;align-items:flex-end;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sg{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:3px}
+.sg label{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:.5px}
+.sg select{padding:5px 24px 5px 8px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:#fff;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%236b7280'%3E%3Cpath d='M5 8L1 3h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;min-width:110px;height:30px}
+.sep{width:1px;height:30px;background:var(--border);-webkit-align-self:flex-end;align-self:flex-end}
+.main{padding:16px;max-width:1000px;margin:0 auto}
+.pbanner{background:#eef4ff;border:1px solid #c7d9f7;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-size:12px;color:#1e3a5f}
+.stitle{font-size:14px;font-weight:700;color:#374151;margin:18px 0 10px;padding-left:8px;border-left:3px solid var(--primary)}
+.kg{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-5px}
+.kc{-webkit-flex:1 1 30%;flex:1 1 30%;min-width:150px;margin:5px;background:var(--card);border-radius:8px;padding:14px;border-left:3px solid var(--primary);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kc.green{border-left-color:var(--green)}.kc.red{border-left-color:var(--red)}.kc.orange{border-left-color:var(--orange)}
+.kl{font-size:10px;color:var(--gray);font-weight:600;margin-bottom:3px}
+.kv{font-size:24px;font-weight:700}.ks{font-size:10px;color:var(--gray);margin-top:3px}
+.kch{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:10px;margin-top:3px}
+.kch.up{color:var(--red);background:#fef2f2}.kch.dn{color:var(--green);background:#ecfdf5}
+.kd{font-size:10px;color:var(--gray);margin-top:4px;line-height:1.5}.kd b{color:#1f2937}
+.km{font-size:9px;color:var(--gray);font-style:italic;margin-top:6px;opacity:.6}
+.cbox{background:var(--card);border-radius:8px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06);margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cbox h3{font-size:13px;font-weight:600;margin-bottom:8px;color:#374151}
+.cleg{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:10px;color:var(--gray)}
+.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px;vertical-align:middle}
+.tw{background:var(--card);border-radius:8px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06);overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:580px}
+th{background:#f8fafc;padding:7px 8px;text-align:left;font-weight:600;color:var(--gray);border-bottom:2px solid var(--border);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--border)}
+.badge{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:600}
+.bg{background:#ecfdf5;color:var(--green)}.br{background:#fef2f2;color:var(--red)}.bo{background:#fffbeb;color:#b45309}
+.ut{color:var(--red)}.dt{color:var(--green)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.dg{background:var(--green)}.dr{background:var(--red)}
+svg text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+@media(max-width:600px){.kc{-webkit-flex:1 1 45%;flex:1 1 45%}.sg select{min-width:90px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>周边竞品酒店房价管理看板</h1><div class="sub">数据来源：携程 | 观察期间：2026-07-15 ~ 2026-07-31</div></div>
+<div class="sbar" id="sbar"></div>
+<div class="main">
+<div class="pbanner" id="pbanner"></div>
+<div class="stitle">KPI 核心指标</div>
+<div class="kg" id="kpiGrid"></div>
+<div class="stitle">标准房折后价趋势</div>
+<div class="cbox"><h3 id="trendTitle">各品牌标准房折后价走势</h3><div id="trendWrap"></div><div class="cleg" id="trendLeg"></div></div>
+<div class="cbox"><h3 id="barTitle">各酒店标准房价格对比</h3><div id="barWrap"></div></div>
+<div class="stitle">竞品酒店明细</div>
+<div class="tw"><table><thead><tr><th>酒店</th><th>品牌</th><th>区域</th><th>标准房折后价</th><th>较前期</th><th>较7日均价</th><th>状态</th><th>管理提示</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+<script>
+/* === DATA === */
+var R=[
+["2026-07-15","万豪","上海康桥万豪酒店","标准房",896,null,896,"否"],
+["2026-07-15","温德姆","上海浦东温德姆酒店","标准房",588,446,446,"否"],
+["2026-07-15","万怡","万怡酒店（国际旅游度假区店）","标准房",577,519,519,"否"],
+["2026-07-15","诺富特","诺富特酒店（客来福店）","标准房",855,552,552,"否"],
+["2026-07-15","洲际VOCO","张江VOCO","标准房",793,713,713,"是"],
+["2026-07-15","希尔顿","张江希尔顿","标准房",1057,null,1057,"否"],
+["2026-07-16","万豪","上海康桥万豪酒店","标准房",943,null,943,"否"],
+["2026-07-16","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-16","万怡","万怡酒店（国际旅游度假区店）","标准房",620,558,558,"否"],
+["2026-07-16","诺富特","诺富特酒店（客来福店）","标准房",1039,675,675,"否"],
+["2026-07-16","洲际VOCO","张江VOCO","标准房",787,707,707,"否"],
+["2026-07-16","希尔顿","张江希尔顿","标准房",1217,null,1217,"否"],
+["2026-07-17","万豪","上海康桥万豪酒店","标准房",785,null,785,"否"],
+["2026-07-17","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-17","万怡","万怡酒店（国际旅游度假区店）","标准房",620,558,558,"否"],
+["2026-07-17","诺富特","诺富特酒店（客来福店）","标准房",1039,675,675,"否"],
+["2026-07-17","洲际VOCO","张江VOCO","标准房",676,608,608,"否"],
+["2026-07-17","希尔顿","张江希尔顿","标准房",1164,null,1164,"否"],
+["2026-07-18","万豪","上海康桥万豪酒店","标准房",785,null,785,"否"],
+["2026-07-18","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-18","万怡","万怡酒店（国际旅游度假区店）","标准房",553,497,497,"否"],
+["2026-07-18","诺富特","诺富特酒店（客来福店）","标准房",794,511,511,"否"],
+["2026-07-18","洲际VOCO","张江VOCO","标准房",597,537,537,"否"],
+["2026-07-18","希尔顿","张江希尔顿","标准房",989,null,989,"否"],
+["2026-07-19","万豪","上海康桥万豪酒店","标准房",785,null,785,"否"],
+["2026-07-19","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-19","万怡","万怡酒店（国际旅游度假区店）","标准房",577,519,519,"否"],
+["2026-07-19","诺富特","诺富特酒店（客来福店）","标准房",855,552,552,"否"],
+["2026-07-19","洲际VOCO","张江VOCO","标准房",682,612,612,"否"],
+["2026-07-19","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-20","万豪","上海康桥万豪酒店","标准房",785,null,785,"否"],
+["2026-07-20","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-20","万怡","万怡酒店（国际旅游度假区店）","标准房",577,519,519,"否"],
+["2026-07-20","诺富特","诺富特酒店（客来福店）","标准房",917,593,593,"否"],
+["2026-07-20","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-20","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-21","万豪","上海康桥万豪酒店","标准房",861,null,861,"否"],
+["2026-07-21","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-21","万怡","万怡酒店（国际旅游度假区店）","标准房",587,528,528,"否"],
+["2026-07-21","诺富特","诺富特酒店（客来福店）","标准房",1039,675,675,"否"],
+["2026-07-21","洲际VOCO","张江VOCO","标准房",659,593,593,"否"],
+["2026-07-21","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-22","万豪","上海康桥万豪酒店","标准房",861,null,861,"否"],
+["2026-07-22","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-22","万怡","万怡酒店（国际旅游度假区店）","标准房",587,528,528,"否"],
+["2026-07-22","诺富特","诺富特酒店（客来福店）","标准房",1039,655,655,"否"],
+["2026-07-22","洲际VOCO","张江VOCO","标准房",682,612,612,"否"],
+["2026-07-22","希尔顿","张江希尔顿","标准房",1010,null,1010,"否"],
+["2026-07-23","万豪","上海康桥万豪酒店","标准房",729,null,729,"否"],
+["2026-07-23","温德姆","上海浦东温德姆酒店","标准房",638,484,484,"否"],
+["2026-07-23","万怡","万怡酒店（国际旅游度假区店）","标准房",618,556,556,"否"],
+["2026-07-23","诺富特","诺富特酒店（客来福店）","标准房",917,593,593,"否"],
+["2026-07-23","洲际VOCO","张江VOCO","标准房",734,660,660,"否"],
+["2026-07-23","希尔顿","张江希尔顿","标准房",858,null,858,"否"],
+["2026-07-24","万豪","上海康桥万豪酒店","标准房",729,null,729,"否"],
+["2026-07-24","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-24","万怡","万怡酒店（国际旅游度假区店）","标准房",620,558,558,"否"],
+["2026-07-24","诺富特","诺富特酒店（客来福店）","标准房",917,593,593,"否"],
+["2026-07-24","洲际VOCO","张江VOCO","标准房",659,593,593,"否"],
+["2026-07-24","希尔顿","张江希尔顿","标准房",859,null,859,"否"],
+["2026-07-25","万豪","上海康桥万豪酒店","标准房",729,null,729,"否"],
+["2026-07-25","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-25","万怡","万怡酒店（国际旅游度假区店）","标准房",563,506,506,"否"],
+["2026-07-25","诺富特","诺富特酒店（客来福店）","标准房",794,511,511,"否"],
+["2026-07-25","洲际VOCO","张江VOCO","标准房",635,571,571,"否"],
+["2026-07-25","希尔顿","张江希尔顿","标准房",859,null,859,"否"],
+["2026-07-26","万豪","上海康桥万豪酒店","标准房",785,null,785,"否"],
+["2026-07-26","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-26","万怡","万怡酒店（国际旅游度假区店）","标准房",587,528,528,"否"],
+["2026-07-26","诺富特","诺富特酒店（客来福店）","标准房",917,593,593,"否"],
+["2026-07-26","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-26","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-27","万豪","上海康桥万豪酒店","标准房",1186,null,1186,"否"],
+["2026-07-27","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-27","万怡","万怡酒店（国际旅游度假区店）","标准房",587,528,528,"否"],
+["2026-07-27","诺富特","诺富特酒店（客来福店）","标准房",747,null,747,"是"],
+["2026-07-27","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-27","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-28","万豪","上海康桥万豪酒店","标准房",1163,null,1163,"否"],
+["2026-07-28","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-28","万怡","万怡酒店（国际旅游度假区店）","标准房",587,528,528,"否"],
+["2026-07-28","诺富特","诺富特酒店（客来福店）","标准房",1039,675,675,"否"],
+["2026-07-28","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-28","希尔顿","张江希尔顿","标准房",1000,null,1000,"否"],
+["2026-07-29","万豪","上海康桥万豪酒店","标准房",763,null,763,"否"],
+["2026-07-29","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-29","万怡","万怡酒店（国际旅游度假区店）","标准房",618,556,556,"否"],
+["2026-07-29","诺富特","诺富特酒店（客来福店）","标准房",917,570,570,"否"],
+["2026-07-29","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-29","希尔顿","张江希尔顿","标准房",1392,null,1392,"是"],
+["2026-07-30","万豪","上海康桥万豪酒店","标准房",729,null,729,"否"],
+["2026-07-30","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-30","万怡","万怡酒店（国际旅游度假区店）","标准房",705,634,634,"是"],
+["2026-07-30","诺富特","诺富特酒店（客来福店）","标准房",1039,649,649,"否"],
+["2026-07-30","洲际VOCO","张江VOCO","标准房",653,587,587,"否"],
+["2026-07-30","希尔顿","张江希尔顿","标准房",858,null,858,"否"],
+["2026-07-31","万豪","上海康桥万豪酒店","标准房",729,null,729,"否"],
+["2026-07-31","温德姆","上海浦东温德姆酒店","标准房",638,433,433,"否"],
+["2026-07-31","万怡","万怡酒店（国际旅游度假区店）","标准房",665,598,598,"否"],
+["2026-07-31","诺富特","诺富特酒店（客来福店）","标准房",1039,649,649,"否"],
+["2026-07-31","洲际VOCO","张江VOCO","标准房",670,602,602,"否"],
+["2026-07-31","希尔顿","张江希尔顿","标准房",859,null,859,"否"]
+];
+var D={"上海康桥万豪酒店":{b:"万豪",a:"康桥（康新公路）",lo:700,hi:800},"上海浦东温德姆酒店":{b:"温德姆",a:"川沙区域",lo:580,hi:800},"万怡酒店（国际旅游度假区店）":{b:"万怡",a:"康桥（秀浦路）",lo:500,hi:600},"诺富特酒店（客来福店）":{b:"诺富特",a:"康桥（申迪西路）",lo:600,hi:700},"张江VOCO":{b:"洲际VOCO",a:"张江区域",lo:600,hi:800},"张江希尔顿":{b:"希尔顿",a:"张江科学城",lo:900,hi:1000}};
+var C={"万豪":"#1a73e8","温德姆":"#0d9f6e","万怡":"#f59e0b","诺富特":"#e02424","洲际VOCO":"#7c3aed","希尔顿":"#0891b2"};
+var dates=[],brands=[],hotels=[],areas=[];
+(function(){var s={};for(var i=0;i<R.length;i++){if(!s[R[i][0]]){s[R[i][0]]=1;dates.push(R[i][0])}}dates.sort()})();
+(function(){var s={};for(var i=0;i<R.length;i++){if(!s[R[i][1]]){s[R[i][1]]=1;brands.push(R[i][1])}}})();
+(function(){var s={};for(var i=0;i<R.length;i++){if(!s[R[i][2]]){s[R[i][2]]=1;hotels.push(R[i][2])}}})();
+(function(){var s={};for(var i=0;i<hotels.length;i++){var a=D[hotels[i]].a;if(!s[a]){s[a]=1;areas.push(a)}}})();
+var WK=[{k:"W1",l:"第1周 07/15-07/21",d:dates.filter(function(d){return d>="2026-07-15"&&d<="2026-07-21"})},{k:"W2",l:"第2周 07/22-07/28",d:dates.filter(function(d){return d>="2026-07-22"&&d<="2026-07-28"})},{k:"W3",l:"第3周 07/29-07/31",d:dates.filter(function(d){return d>="2026-07-29"&&d<="2026-07-31"})}];
+var MO=[{k:"M07",l:"2026年7月",d:dates.slice()}];
+function avg(a){if(!a||!a.length)return null;var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length}
+function sn(v){return v.replace(/酒店|（.*）/g,'')}
+/* === SLICERS === */
+function buildSlicers(){
+  var bar=document.getElementById('sbar');bar.innerHTML='';
+  var gs=[['时间粒度','granularity',[['day','单日'],['week','按周'],['month','按月']]],['时间','period',[]],['—','sep',0],['品牌','brand',[['全部','全部品牌']].concat(brands.map(function(b){return[b,b]}))],['区域','area',[['全部','全部区域']].concat(areas.map(function(a){return[a,a]}))],['酒店','hotel',[['全部','全部酒店']].concat(hotels.map(function(h){return[h,h]}))]];
+  for(var i=0;i<gs.length;i++){
+    if(gs[i][0]==='—'){var sp=document.createElement('div');sp.className='sep';bar.appendChild(sp);continue}
+    var g=document.createElement('div');g.className='sg';
+    var lb=document.createElement('label');lb.textContent=gs[i][0];g.appendChild(lb);
+    var sel=document.createElement('select');sel.id='s_'+gs[i][1];
+    var opts=gs[i][2];for(var j=0;j<opts.length;j++){var o=document.createElement('option');o.value=opts[j][0];o.textContent=opts[j][1];sel.appendChild(o)}
+    g.appendChild(sel);
+    bar.appendChild(g);
+  }
+  document.getElementById('s_granularity').addEventListener('change',function(){fillPeriod();update()});
+  document.getElementById('s_period').addEventListener('change',update);
+  document.getElementById('s_brand').addEventListener('change',function(){fillHotels();update()});
+  document.getElementById('s_area').addEventListener('change',function(){fillHotels();update()});
+  document.getElementById('s_hotel').addEventListener('change',update);
+  fillPeriod();fillBrand();fillArea();fillHotels();
+}
+function fillPeriod(){
+  var g=document.getElementById('s_granularity').value,sel=document.getElementById('s_period');sel.innerHTML='';
+  if(g==='day'){for(var i=0;i<dates.length;i++){var o=document.createElement('option');o.value=dates[i];o.textContent=dates[i].slice(5);sel.appendChild(o)}sel.value=dates[dates.length-1]}
+  else if(g==='week'){for(var i=0;i<WK.length;i++){var o=document.createElement('option');o.value=WK[i].k;o.textContent=WK[i].l;sel.appendChild(o)}sel.value=WK[WK.length-1].k}
+  else{for(var i=0;i<MO.length;i++){var o=document.createElement('option');o.value=MO[i].k;o.textContent=MO[i].l;sel.appendChild(o)}sel.value=MO[0].k}
+}
+function fillBrand(){var s=document.getElementById('s_brand');s.innerHTML='<option value="\u5168\u90e8">\u5168\u90e8\u54c1\u724c</option>';for(var i=0;i<brands.length;i++){var o=document.createElement('option');o.value=brands[i];o.textContent=brands[i];s.appendChild(o)}}
+function fillArea(){var s=document.getElementById('s_area');s.innerHTML='<option value="\u5168\u90e8">\u5168\u90e8\u533a\u57df</option>';for(var i=0;i<areas.length;i++){var o=document.createElement('option');o.value=areas[i];o.textContent=areas[i];s.appendChild(o)}}
+function fillHotels(){
+  var b=document.getElementById('s_brand').value,a=document.getElementById('s_area').value,s=document.getElementById('s_hotel');s.innerHTML='<option value="全部">全部酒店</option>';
+  var list=hotels.filter(function(h){return(!b||b==='全部'||D[h].b===b)&&(!a||a==='全部'||D[h].a===a)});
+  for(var i=0;i<list.length;i++){var o=document.createElement('option');o.value=list[i];o.textContent=list[i];s.appendChild(o)}
+}
+function getDates(){
+  var g=document.getElementById('s_granularity').value,v=document.getElementById('s_period').value;
+  if(g==='day')return[v];if(g==='week'){for(var i=0;i<WK.length;i++)if(WK[i].k===v)return WK[i].d}
+  if(g==='month'){for(var i=0;i<MO.length;i++)if(MO[i].k===v)return MO[i].d}return[dates[dates.length-1]];
+}
+function getPrev(){
+  var g=document.getElementById('s_granularity').value,v=document.getElementById('s_period').value;
+  if(g==='day'){var i=dates.indexOf(v);return i>0?[dates[i-1]]:[]}
+  if(g==='week'){for(var i=0;i<WK.length;i++)if(WK[i].k===v)return i>0?WK[i-1].d:[]}
+  return[];
+}
+function filterRecs(ds,brand,hotel,area){
+  var dset={};for(var i=0;i<ds.length;i++)dset[ds[i]]=1;
+  return R.filter(function(r){if(!dset[r[0]])return false;if(brand&&brand!=='全部'&&r[1]!==brand)return false;if(hotel&&hotel!=='全部'&&r[2]!==hotel)return false;if(area&&area!=='全部'&&D[r[2]].a!==area)return false;return r[3]==='标准房'});
+}
+/* === KPI === */
+function renderKPIs(){
+  var ds=getDates(),pds=getPrev(),b=document.getElementById('s_brand').value,h=document.getElementById('s_hotel').value,a=document.getElementById('s_area').value,g=document.getElementById('s_granularity').value;
+  var recs=filterRecs(ds,b,h,a),avail=recs.filter(function(r){return r[7]==='否'});
+  var prices=avail.map(function(r){return r[6]});
+  var curAvg=null;
+  if(g==='day'){curAvg=avg(prices)}else{var da=ds.map(function(d){var p=avail.filter(function(r){return r[0]===d}).map(function(r){return r[6]});return p.length?avg(p):null}).filter(function(v){return v!==null});curAvg=avg(da)}
+  var prevAvg=null;
+  if(pds.length){var pr=filterRecs(pds,b,h,a).filter(function(r){return r[7]==='否'});if(pds.length===1)prevAvg=avg(pr.map(function(r){return r[6]}));else{var pa=pds.map(function(d){var p=pr.filter(function(r){return r[0]===d}).map(function(r){return r[6]});return p.length?avg(p):null}).filter(function(v){return v!==null});prevAvg=avg(pa)}}
+  var chg=(curAvg!==null&&prevAvg!==null)?curAvg-prevAvg:null;
+  var lastD=ds[ds.length-1],li=dates.indexOf(lastD),r7=dates.slice(Math.max(0,li-6),li+1);
+  var r7r=filterRecs(r7,b,h,a).filter(function(r){return r[7]==='否'});
+  var r7a=r7.map(function(d){var p=r7r.filter(function(r){return r[0]===d}).map(function(r){return r[6]});return p.length?avg(p):null}).filter(function(v){return v!==null});
+  var r7avg=avg(r7a),wchg=(curAvg!==null&&r7avg!==null)?curAvg-r7avg:null;
+  var mx=prices.length?Math.max.apply(null,prices):null,mn=prices.length?Math.min.apply(null,prices):null;
+  var mxR=null,mnR=null;for(var i=0;i<avail.length;i++){if(avail[i][6]===mx&&!mxR)mxR=avail[i];if(avail[i][6]===mn&&!mnR)mnR=avail[i]}
+  var so=recs.filter(function(r){return r[7]==='是'}),soc=so.length,sop=recs.length?(soc/recs.length*100):0;
+  var soh=[];for(var i=0;i<so.length;i++)if(soh.indexOf(so[i][2])<0)soh.push(so[i][2]);
+  var mi={h:'',c:-1e9,f:0,t:0};
+  if(pds.length){var pr2=filterRecs(pds,b,h,a).filter(function(r){return r[7]==='否'});var ch=[];for(var i=0;i<avail.length;i++)if(ch.indexOf(avail[i][2])<0)ch.push(avail[i][2]);
+    for(var ci=0;ci<ch.length;ci++){var cp=avail.filter(function(r){return r[2]===ch[ci]}).map(function(r){return r[6]});var pp=pr2.filter(function(r){return r[2]===ch[ci]}).map(function(r){return r[6]});
+      if(cp.length&&pp.length){var cc=avg(cp)-avg(pp);if(cc>mi.c)mi={h:ch[ci],c:cc,f:Math.round(avg(pp)),t:Math.round(avg(cp))}}}}
+  var cl=g==='day'?'较昨日变化':g==='week'?'较上周变化':'较前期变化';
+  var grid=document.getElementById('kpiGrid');grid.innerHTML='';
+  var cards=[
+    {l:'竞品标准房均价',v:curAvg?'¥'+Math.round(curAvg):'N/A',s:prices.length+'条可售记录均值',m:'判断市场总体价位'},
+    {l:cl,v:chg!==null?((chg>=0?'+':'')+'¥'+Math.round(chg)):'N/A',s:pds.length?'对比前期':'无前期数据',c:chg,m:'识别短期涨跌'},
+    {l:'较7日均价变化',v:wchg!==null?((wchg>=0?'+':'')+'¥'+Math.round(wchg)):'N/A',s:'7日均价 ¥'+(r7avg?Math.round(r7avg):'N/A'),c:wchg,m:'识别趋势而非单日波动'},
+    {l:'最高/最低竞品价',v:(mx!==null&&mn!==null)?'¥'+mn+' ~ ¥'+mx:'N/A',d:mxR?'<b>最高：</b>'+mxR[2]+' ¥'+mx+'<br><b>最低：</b>'+mnR[2]+' ¥'+mn:'',m:'判断市场跨度'},
+    {l:'标准房售罄数',v:soc+' 次',s:'占比'+Math.round(sop)+'%（共'+recs.length+'条）',cls:soc>0?'orange':'green',d:soc>0?soh.map(function(n){return'<span class="badge br">'+sn(n)+'</span>'}).join(' '):'<span class="badge bg">全部可售</span>',m:'观察市场需求热度'},
+    {l:'最大涨价酒店',v:mi.c>0?'+¥'+Math.round(mi.c):(mi.c===-1e9?'N/A':'无涨价'),s:mi.c>0?sn(mi.h):'',cls:mi.c>0?'red':'green',d:mi.c>0?'¥'+mi.f+' → ¥'+mi.t:'',m:'快速定位异常'}
+  ];
+  for(var i=0;i<cards.length;i++){var c=cards[i],div=document.createElement('div');div.className='kc '+(c.cls||'');
+    var ch='';if(c.c!==undefined&&c.c!==null){var dir=c.c>0?'up':'dn',ar=c.c>0?'↑':c.c<0?'↓':'→';ch='<div class="kch '+dir+'">'+ar+' '+Math.abs(Math.round(c.c))+'</div>'}
+    div.innerHTML='<div class="kl">'+c.l+'</div><div class="kv">'+c.v+'</div>'+ch+(c.s?'<div class="ks">'+c.s+'</div>':'')+(c.d?'<div class="kd">'+c.d+'</div>':'')+'<div class="km">'+c.m+'</div>';
+    grid.appendChild(div)}
+  document.getElementById('pbanner').innerHTML='&#128197; '+(g==='day'?'单日观察：'+ds[0]:g==='week'?'周度观察：'+document.getElementById('s_period').options[document.getElementById('s_period').selectedIndex].text:'月度观察：'+document.getElementById('s_period').options[document.getElementById('s_period').selectedIndex].text);
+}
+/* === SVG CHARTS === */
+function renderTrend(){
+  var b=document.getElementById('s_brand').value,h=document.getElementById('s_hotel').value,a=document.getElementById('s_area').value;
+  var hs=h&&h!=='全部'?[h]:brands.filter(function(bb){return!b||b==='全部'||bb===b}).length?hotels.filter(function(hh){return(!b||b==='全部'||D[hh].b===b)&&(!a||a==='全部'||D[hh].a===a)}):hotels;
+  var W=700,H=250,ML=45,MR=60,MT=10,MB=30,CW=W-ML-MR,CH=H-MT-MB;
+  var yMin=300,yMax=1500;
+  function yP(v){return MT+CH-(v-yMin)/(yMax-yMin)*CH}
+  var dx=CW/(dates.length-1);
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;min-width:420px" xmlns="http://www.w3.org/2000/svg">';
+  for(var y=400;y<=1400;y+=200){var py=yP(y);svg+='<line x1="'+ML+'" y1="'+py+'" x2="'+(W-MR)+'" y2="'+py+'" stroke="#f0f0f0" stroke-width="1"/>';svg+='<text x="'+(ML-4)+'" y="'+(py+3)+'" text-anchor="end" fill="#999" font-size="9">'+y+'</text>'}
+  for(var i=0;i<dates.length;i+=2){var px=ML+i*dx;svg+='<text x="'+px+'" y="'+(H-5)+'" text-anchor="middle" fill="#999" font-size="9">'+dates[i].slice(5)+'</text>'}
+  if(dates.length>1){var px2=ML+(dates.length-1)*dx;svg+='<text x="'+px2+'" y="'+(H-5)+'" text-anchor="middle" fill="#999" font-size="9">'+dates[dates.length-1].slice(5)+'</text>'}
+  for(var hi=0;hi<hs.length;hi++){var hh=hs[hi],bc=D[hh].b,col=C[bc]||'#888';
+    var pts=[];for(var di=0;di<dates.length;di++){var rec=null;for(var ri=0;ri<R.length;ri++){if(R[ri][0]===dates[di]&&R[ri][2]===hh&&R[ri][3]==='标准房'&&R[ri][7]==='否'){rec=R[ri];break}}
+      if(rec){var px=ML+di*dx,py=yP(rec[6]);pts.push(px.toFixed(1)+','+py.toFixed(1))}}
+    if(pts.length>1)svg+='<polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'"/>';
+    if(pts.length){var last=pts[pts.length-1].split(',');svg+='<circle cx="'+last[0]+'" cy="'+last[1]+'" r="3" fill="'+col+'"/>';svg+='<text x="'+(parseFloat(last[0])+6)+'" y="'+(parseFloat(last[1])+3)+'" fill="'+col+'" font-size="9" font-weight="600">'+sn(hh)+'</text>'}}
+  svg+='</svg>';
+  document.getElementById('trendWrap').innerHTML=svg;
+  var leg=document.getElementById('trendLeg');leg.innerHTML='';
+  for(var hi=0;hi<hs.length;hi++){var bc=D[hs[hi]].b;leg.innerHTML+='<span><span class="ldot" style="background:'+(C[bc]||'#888')+'"></span>'+bc+' '+sn(hs[hi])+'</span>'}
+}
+function renderBar(){
+  var ds=getDates(),b=document.getElementById('s_brand').value,h=document.getElementById('s_hotel').value,a=document.getElementById('s_area').value;
+  var recs=filterRecs(ds,b,h,a).filter(function(r){return r[7]==='否'});
+  var hm={};for(var i=0;i<recs.length;i++){if(!hm[recs[i][2]])hm[recs[i][2]]=[];hm[recs[i][2]].push(recs[i][6])}
+  var hs2=Object.keys(hm),vals=hs2.map(function(h){return Math.round(avg(hm[h]))}),cols=hs2.map(function(h){return C[D[h].b]||'#888'});
+  var W=700,BH=28,gap=6,ML=100,MR=50,MT=5,barW=W-ML-MR;
+  var mx=Math.max.apply(null,vals)||1,H=MT+(BH+gap)*hs2.length;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;min-width:300px" xmlns="http://www.w3.org/2000/svg">';
+  for(var i=0;i<hs2.length;i++){var y=MT+i*(BH+gap),bw=vals[i]/mx*barW;
+    svg+='<text x="'+(ML-4)+'" y="'+(y+BH/2+4)+'" text-anchor="end" fill="#333" font-size="10">'+sn(hs2[i])+'</text>';
+    svg+='<rect x="'+ML+'" y="'+y+'" width="'+bw.toFixed(0)+'" height="'+BH+'" rx="4" fill="'+cols[i]+'"/>';
+    svg+='<text x="'+(ML+bw+6)+'" y="'+(y+BH/2+4)+'" fill="#333" font-size="10" font-weight="600">¥'+vals[i]+'</text>'}
+  svg+='</svg>';
+  document.getElementById('barWrap').innerHTML=svg;
+}
+/* === TABLE === */
+function renderTable(){
+  var ds=getDates(),pds=getPrev(),b=document.getElementById('s_brand').value,h=document.getElementById('s_hotel').value,a=document.getElementById('s_area').value,g=document.getElementById('s_granularity').value;
+  var recs=filterRecs(ds,b,h,a),lastD=ds[ds.length-1],li=dates.indexOf(lastD),r7=dates.slice(Math.max(0,li-6),li+1);
+  var hl=[];for(var i=0;i<recs.length;i++)if(hl.indexOf(recs[i][2])<0)hl.push(recs[i][2]);
+  var tb=document.getElementById('tbody');tb.innerHTML='';
+  for(var hi=0;hi<hl.length;hi++){var hh=hl[hi],dm=D[hh];
+    var hr=recs.filter(function(r){return r[2]===hh}),ha=hr.filter(function(r){return r[7]==='否'}),hs2=hr.filter(function(r){return r[7]==='是'});
+    var hp=ha.map(function(r){return r[6]}),havg=hp.length?Math.round(avg(hp)):null;
+    var dch='-';
+    if(pds.length&&hp.length){var pr=filterRecs(pds,b,h,a).filter(function(r){return r[2]===hh&&r[7]==='否'});if(pr.length){var pa=avg(pr.map(function(r){return r[6]}));var c2=avg(hp)-pa;dch='<span class="'+(c2>0?'ut':c2<0?'dt':'')+'">'+(c2>=0?'+':'')+'¥'+Math.round(c2)+'</span>'}}
+    var wch='-';var hr7=[];for(var di=0;di<r7.length;di++){var rr=filterRecs([r7[di]],b,h,a).filter(function(r){return r[2]===hh&&r[7]==='否'});if(rr.length)hr7.push(rr[0][6])}
+    if(hr7.length>1&&hp.length){var ra=avg(hr7),c3=avg(hp)-ra;wch='<span class="'+(c3>0?'ut':c3<0?'dt':'')+'">'+(c3>=0?'+':'')+'¥'+Math.round(c3)+'</span>'}
+    var tip=hs2.length>0&&ha.length===0?'<span class="badge br">全部售罄</span>':hs2.length>0?'<span class="badge bo">部分售罄('+hs2.length+'天)</span>':havg!==null&&havg>dm.hi?'<span class="badge bo">高于价格带</span>':havg!==null&&havg<dm.lo?'<span class="badge bg">价格竞争力强</span>':'<span class="badge bg">价格带内</span>';
+    var pd2=havg!==null?'¥'+havg:'<span style="color:var(--gray)">售罄</span>';
+    if(g!=='day'&&hp.length)pd2+='<span style="font-size:9px;color:var(--gray)"> ('+hp.length+'天)</span>';
+    var sl=hs2.length>0?'<span class="dot dr"></span>售罄('+hs2.length+')':'<span class="dot dg"></span>可售';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+hh+'</b></td><td>'+dm.b+'</td><td>'+dm.a+'</td><td>'+pd2+'</td><td>'+dch+'</td><td>'+wch+'</td><td>'+sl+'</td><td>'+tip+'</td>';
+    tb.appendChild(tr)}
+}
+/* === UPDATE === */
+function update(){renderKPIs();renderTrend();renderBar();renderTable()}
+buildSlicers();update();
+</script>
+</body>
+</html>
