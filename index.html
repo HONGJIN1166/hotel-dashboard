@@ -220,7 +220,12 @@ function getPrev(){
 }
 function filterRecs(ds,brand,hotel,area){
   var dset={};for(var i=0;i<ds.length;i++)dset[ds[i]]=1;
-  return R.filter(function(r){if(!dset[r[0]])return false;if(brand&&brand!=='全部'&&r[1]!==brand)return false;if(hotel&&hotel!=='全部'&&r[2]!==hotel)return false;if(area&&area!=='全部'&&D[r[2]].a!==area)return false;return r[3]==='标准房'});
+  var bSet=brand&&brand!=='全部',hSet=hotel&&hotel!=='全部',aSet=area&&area!=='全部';
+  return R.filter(function(r){if(!dset[r[0]])return false;if(r[3]!=='标准房')return false;
+    if(hSet&&r[2]!==hotel)return false;
+    if(bSet&&aSet){if(r[1]!==brand&&D[r[2]].a!==area)return false}
+    else{if(bSet&&r[1]!==brand)return false;if(aSet&&D[r[2]].a!==area)return false}
+    return true});
 }
 /* === KPI === */
 function renderKPIs(){
